@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C8 — AI Content Director</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11' shape-rendering='crispEdges'%3E%3Crect width='11' height='11' fill='%23050408'/%3E%3Cpath d='M3 0h5v1H3zM2 1h1v1H2zm6 0h1v1H8zM1 2h1v1H1zm8 0h1v1H9zM0 3h1v5H0zm10 0h1v5h-1zM3 3h1v2H3zm4 0h1v2H7zM2 6h1v1H2zm6 0h1v1H8zM3 7h1v1H3zm4 0h1v1H7zM4 8h3v1H4zM1 8h1v1H1zm8 0h1v1H9zM2 9h1v1H2zm6 0h1v1H8zM3 10h5v1H3z' fill='%23eceaf3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="style.css?v=3" />
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <!-- WebGL stage (voxel portrait, quadtree grid, work carousel, contact corridor + CRT post-processing) -->
+  <canvas id="gl"></canvas>
+  <!-- scroll track: drives the whole experience -->
+  <div id="track"></div>
+
+  <!-- ===== PRELOADER ===== -->
+  <div id="loader">
+    <div class="loader-inner">
+      <span class="loader-label">LOADING</span>
+      <div class="pill"><i></i></div>
+    </div>
+  </div>
+
+  <!-- ===== HEADER (persistent) ===== -->
+  <header id="hdr">
+    <a href="#" class="logo" data-go="0"><span data-scramble data-k="name">C8</span></a>
+    <button class="close-btn" id="close-btn">&gt; CLOSE &lt;</button>
+    <div class="hdr-r">
+      <a href="#" class="talk" data-go="contact"><span data-scramble>LET’S TALK</span><i class="dot"></i></a>
+      <button class="menu-btn" id="menu-btn"><span data-scramble>MENU</span><i class="burger"><b></b><b></b><b></b></i></button>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero-ui" class="ui-layer">
+    <div class="hero-title">
+      <h1 data-scramble data-k="name">C8</h1>
+      <span class="meta-date" data-scramble data-k="birth">// 2002.3.3</span>
+      <div class="rule"><i></i></div>
+      <div class="meta-role" data-scramble data-k="role">AI CONTENT DIRECTOR</div>
+    </div>
+    <p class="bio" id="bio">
+      <!-- filled from CONFIG.bio -->
+    </p>
+    <div class="scroll-hint"><span>SCROLL</span><i></i></div>
+  </section>
+
+  <!-- ===== SELECTED WORK ===== -->
+  <section id="work-ui" class="ui-layer">
+    <div class="work-list">
+      <h2>SELECTED WORK</h2>
+      <ol id="work-list"></ol>
+    </div>
+    <div class="work-count"><span id="work-idx">01</span> / <span id="work-total">04</span></div>
+  </section>
+  <div id="cursor-label">&gt; VIEW CASE &lt;</div>
+
+  <!-- ===== CONTACT / FOOTER ===== -->
+  <section id="contact-ui" class="ui-layer">
+    <div class="c-wrap">
+      <i class="plus tl"></i><i class="plus tr"></i><i class="plus bl"></i><i class="plus br"></i>
+      <div class="smiley" id="smiley"></div>
+      <h2 data-k="contactTitle">LET’S TALK ABOUT
+YOUR NEXT PROJECT</h2>
+      <p data-k="contactSub">SEND A QUICK BRIEF AND I
+GET BACK TO YOU IN 24HRS</p>
+      <nav class="socials" id="socials"></nav>
+    </div>
+    <footer class="foot">
+      <a href="#">PRIVACY POLICY</a>
+      <span><span data-k="name">C8</span> ALL RIGHTS RESERVED</span>
+      <span data-k="year">02026</span>
+    </footer>
+  </section>
+
+  <!-- ===== CASE STUDY ROOM (modal) ===== -->
+  <div id="modal">
+    <div class="m-bg"></div>
+    <div class="stage" id="stage"></div>
+    <div class="meta">
+      <div><div class="label">PROJECT</div><div class="ptitle" id="m-title">VELA SKIN</div></div>
+      <div><div class="label">INFO</div><div class="txt" id="m-info"></div></div>
+      <div><div class="label">ROLE</div><div class="txt" id="m-role"></div></div>
+      <div class="thumbs" id="m-thumbs"></div>
+    </div>
+    <div class="crt-layer"></div>
+  </div>
+
+  <!-- ===== MENU ===== -->
+  <div id="menu">
+    <nav>
+      <a href="#" data-go="0"><span>[01]</span> INDEX</a>
+      <a href="#" data-go="work"><span>[02]</span> SELECTED WORK</a>
+      <a href="#" data-go="contact"><span>[03]</span> CONTACT</a>
+    </nav>
+    <div class="menu-foot">
+      <span>AVAILABLE FOR NEW PROJECTS</span>
+      <span>LOCAL TIME <b id="clock">--:--</b></span>
+    </div>
+    <div class="crt-layer"></div>
+  </div>
+
+  <script type="module" src="main.js?v=10"></script>
+</body>
+</html>
